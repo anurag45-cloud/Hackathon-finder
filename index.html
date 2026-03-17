@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Finder - Find the Best Hackathons</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-code"></i> Hackathon Finder
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-target="home-view">Home</a>
+                <a href="#" class="nav-link" data-target="explore-view">Explore Hackathons</a>
+                <a href="#" class="nav-link" data-target="teammates-view">Find Teammates</a>
+                <a href="#" class="nav-link" data-target="admin-view" id="nav-admin" style="display:none;">🔑 Admin Dashboard</a>
+                <a href="#" class="nav-link nav-btn-solid" id="login-btn">Login</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-content">
+        
+        <!-- View 1: Home View -->
+        <section id="home-view" class="view-section active">
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="hero-content">
+                    <span class="badge">🚀 The #1 Hackathon Hub</span>
+                    <h1>Find and Join the <span class="highlight-text">Best Hackathons</span> Around the World</h1>
+                    <p class="hero-subtitle">Stop searching multiple sites. Discover physical and online hackathons, build your team, and win big.</p>
+                    
+                    <div class="exclusive-bonus">
+                        <i class="fa-solid fa-gift"></i>
+                        <span><strong>Bonus:</strong> Register through Hackathon Finder to win an exclusive extra prize pool!</span>
+                    </div>
+
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="hero-search" placeholder="Search hackathons by name or platform (e.g. ETHGlobal)">
+                            <button id="hero-search-btn" class="primary-btn">Search</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero stats/decorative -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Active Hackathons</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>$2M+</h3>
+                        <p>In Prizes</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Developers</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Featured/Trending Section -->
+            <section class="section-container">
+                <div class="section-header">
+                    <h2>Trending Hackathons</h2>
+                    <a href="#" class="view-all-link" id="view-all-trending">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Container populated by JS -->
+                <div class="card-grid" id="trending-grid">
+                    <!-- Cards will be injected here -->
+                </div>
+            </section>
+        </section>
+
+
+        <!-- View 2: Explore Hackathons View -->
+        <section id="explore-view" class="view-section hidden">
+            <div class="page-header">
+                <h1>Explore Hackathons</h1>
+                <p>Find the perfect hackathon for your skills.</p>
+            </div>
+
+            <div class="explore-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>Platform</h3>
+                        <select id="filter-platform">
+                            <option value="all">All Platforms</option>
+                            <option value="Devpost">Devpost</option>
+                            <option value="Unstop">Unstop</option>
+                            <option value="ETHGlobal">ETHGlobal</option>
+                            <option value="Company">Company Websites</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Type</h3>
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="Online">Online</option>
+                            <option value="In-Person">In-Person</option>
+                        </select>
+                    </div>
+                    <!-- Mock location recommendation toggle -->
+                    <div class="filter-group location-filter hidden" id="local-filter-container">
+                        <h3>Location Recommendation</h3>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="filter-local">
+                            <span class="slider"></span>
+                            <span class="toggle-label">Near <span id="user-city-display">Me</span></span>
+                        </label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Prize Pool Minimum</h3>
+                        <select id="filter-prize">
+                            <option value="0">Any Amount</option>
+                            <option value="1000">$1,000+</option>
+                            <option value="5000">$5,000+</option>
+                            <option value="10000">$10,000+</option>
+                            <option value="50000">$50,000+</option>
+                        </select>
+                    </div>
+                    <button id="reset-filters" class="secondary-btn w-full">Reset Filters</button>
+                </aside>
+
+                <!-- Hackathon List -->
+                <div class="content-main">
+                    <!-- Top bar of list: Search and count -->
+                    <div class="list-controls">
+                        <div class="list-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="explore-search" placeholder="Search...">
+                        </div>
+                        <div class="results-count"><span id="hackathon-count">0</span> results found</div>
+                    </div>
+                    
+                    <div class="card-grid" id="explore-grid">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- View 3: Find Teammates View -->
+        <section id="teammates-view" class="view-section hidden">
+            <div class="page-header">
+                <h1>Find Teammates</h1>
+                <p>Connect with developers, designers, and innovators to build winning projects.</p>
+                <button class="primary-btn mt-4" id="open-profile-modal-btn">Create My Profile</button>
+            </div>
+
+            <div class="explore-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>Skills</h3>
+                        <label class="checkbox-label"><input type="checkbox" value="Web Dev" class="skill-filter"> Web Dev</label>
+                        <label class="checkbox-label"><input type="checkbox" value="AI/ML" class="skill-filter"> AI/ML</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Blockchain" class="skill-filter"> Blockchain</label>
+                        <label class="checkbox-label"><input type="checkbox" value="UI/UX" class="skill-filter"> UI/UX Design</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Mobile" class="skill-filter"> Mobile Dev</label>
+                    </div>
+                </aside>
+
+                <!-- Teammate List -->
+                <div class="content-main">
+                    <div class="card-grid" id="teammates-grid">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- View 4: Admin Dashboard View -->
+        <section id="admin-view" class="view-section hidden">
+            <div class="page-header">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, Administrator. Add a new hackathon below.</p>
+            </div>
+            
+            <div class="admin-container">
+                <form id="add-hackathon-form" class="admin-form">
+                    <h2>Add New Hackathon</h2>
+                    <div class="form-row">
+                        <div class="form-group w-full">
+                            <label>Hackathon Title</label>
+                            <input type="text" id="admin-title" required placeholder="e.g. NextGen Web3 Hack">
+                        </div>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group w-full">
+                            <label>Platform</label>
+                            <input type="text" id="admin-platform" required placeholder="e.g. Devpost, ETHGlobal">
+                        </div>
+                        <div class="form-group w-full">
+                            <label>Date String</label>
+                            <input type="text" id="admin-date" required placeholder="e.g. Oct 15 - 17, 2026">
+                        </div>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group w-full">
+                            <label>Type</label>
+                            <select id="admin-type">
+                                <option value="Online">Online</option>
+                                <option value="In-Person">In-Person</option>
+                            </select>
+                        </div>
+                        <div class="form-group w-full">
+                            <label>City / Location (If in-person)</label>
+                            <input type="text" id="admin-city" placeholder="e.g. New York or 'Global'">
+                        </div>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group w-full">
+                            <label>Prize Pool ($)</label>
+                            <input type="number" id="admin-prize" required min="0" placeholder="e.g. 50000">
+                        </div>
+                        <div class="form-group w-full">
+                            <label>Emoji Representation</label>
+                            <input type="text" id="admin-emoji" required placeholder="e.g. 🚀">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label" style="font-weight:600;">
+                            <input type="checkbox" id="admin-trending"> Mark as Trending?
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="primary-btn w-full mt-4">Add Hackathon to Database</button>
+                    <p id="admin-success-msg" style="display:none; color:var(--success-color); font-weight:600; text-align:center; margin-top:1rem;">Hackathon added successfully!</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo"><i class="fa-solid fa-code"></i> Hackathon Finder</div>
+                <p>The central hub for discovering hackathons worldwide. Win exclusive prizes when you register through our platform.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#">About Us</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#" id="footer-admin-login-trigger" style="color:var(--text-tertiary); font-size: 0.8rem; margin-top: 1rem;">Admin Access</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hackathon Finder. Built as a demo layout.</p>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal (Mock) -->
+    <div class="modal-overlay hidden" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-login">&times;</button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in or create an account</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@developer.com" required>
+                </div>
+                <div class="form-group">
+                    <label>City / Location</label>
+                    <input type="text" id="user-city" placeholder="e.g. San Francisco, London, Bangalore" required>
+                    <small>We use this to recommend local offline hackathons.</small>
+                </div>
+                <button type="submit" class="primary-btn w-full mt-4">Continue</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay hidden" id="admin-login-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-admin-login">&times;</button>
+            <div class="modal-header">
+                <h2>Admin Verification</h2>
+                <p>Restricted access area.</p>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-user-input" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="primary-btn w-full mt-4">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Profile Modal -->
+    <div class="modal-overlay hidden" id="profile-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-profile-modal">&times;</button>
+            <div class="modal-header">
+                <h2>Create Your Profile</h2>
+                <p>Join the directory and find teammates.</p>
+            </div>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="profile-name" placeholder="e.g. Alex Johnson" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Title / Role</label>
+                    <input type="text" id="profile-title" placeholder="e.g. Frontend Developer" required>
+                </div>
+                <div class="form-group">
+                    <label>Avatar Emoji</label>
+                    <input type="text" id="profile-emoji" placeholder="e.g. 💻" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Top Skills (Check all that apply)</label>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:0.5rem;">
+                        <label class="checkbox-label" style="font-size:0.85rem;"><input type="checkbox" value="Web Dev" class="profile-skill-input"> Web Dev</label>
+                        <label class="checkbox-label" style="font-size:0.85rem;"><input type="checkbox" value="AI/ML" class="profile-skill-input"> AI/ML</label>
+                        <label class="checkbox-label" style="font-size:0.85rem;"><input type="checkbox" value="Blockchain" class="profile-skill-input"> Blockchain</label>
+                        <label class="checkbox-label" style="font-size:0.85rem;"><input type="checkbox" value="UI/UX" class="profile-skill-input"> UI/UX Design</label>
+                        <label class="checkbox-label" style="font-size:0.85rem;"><input type="checkbox" value="Mobile" class="profile-skill-input"> Mobile Dev</label>
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn w-full mt-4">Add Me to the Directory</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
